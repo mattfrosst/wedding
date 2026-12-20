@@ -25,6 +25,7 @@ h2 { font-size: 1.6rem; margin: 0 0 .6rem; }
 p { margin: 0 0 1rem; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; }
 :focus-visible { outline: 4px solid var(--mid-green); outline-offset: 3px; }
+.top :focus-visible, footer :focus-visible { outline-color: var(--light-green); }
 main:focus { outline: none; }
 [hidden] { display: none !important; }
 
@@ -43,12 +44,12 @@ main:focus { outline: none; }
 .button:disabled { background: var(--pale-green); color: var(--dark-green); cursor: not-allowed; }
 
 /* ---- Top of every page ---- */
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding: .6rem max(5vw, 1rem); }
+.top { background: var(--dark-green); color: var(--cream); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding: .6rem max(5vw, 1rem); }
 .top .names { font-size: 1.35rem; text-decoration: none; padding: .4rem 0; }
 nav { display: flex; flex-wrap: wrap; gap: 0 .3rem; }
 nav a { display: flex; align-items: center; min-height: 2.6rem; padding: 0 .8rem; border-radius: 2rem; }
-nav a:hover { background: var(--pale-green); }
-nav a[aria-current] { background: var(--light-green); font-weight: 700; text-decoration: none; }
+nav a:hover { background: var(--mid-green); }
+nav a[aria-current] { background: var(--light-green); color: var(--dark-green); font-weight: 700; text-decoration: none; }
 
 /* ---- Home: photo strip pulled out of a sleeve ----
    Everything is sized from --u, one hundredth of the sleeve's height, so it
