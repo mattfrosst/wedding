@@ -54,8 +54,8 @@ nav a[aria-current] { background: var(--light-green); font-weight: 700; text-dec
    Everything is sized from --u, one hundredth of the sleeve's height, so it
    keeps its proportions on every screen. --head is the height of the menu, and
    --room is the height left for the menu above and the ribbon below. */
+.landing { --head: 3.6rem; --room: 10rem; }
 .pull {
-  --head: 3.6rem; --room: 10rem;
   --u: calc(min(max(500px, min(100svh - var(--room), 780px)), 157vw) / 100);
   position: relative; width: calc(56 * var(--u)); height: calc(207.4 * var(--u)); margin: 1.2rem auto 0;
 }
@@ -92,6 +92,22 @@ nav a[aria-current] { background: var(--light-green); font-weight: 700; text-dec
 .welcome h2 { font: 400 clamp(3rem, 9vw, 4.4rem)/1.05 var(--script); margin-bottom: 1.2rem; }
 .welcome .when { font: 1.5rem/1.5 var(--display); margin-bottom: 1.5rem; }
 .welcome .button { min-width: 12rem; margin-top: .6rem; }
+
+/* Computers: text on the left, photos on the right */
+@media (min-width: 900px) {
+  .landing {
+    --head: 3.8rem;
+    display: grid; grid-template-columns: 1fr minmax(max-content, 1fr); gap: 2rem;
+    max-width: 76rem; margin: 0 auto; padding: 0 max(5vw, 1rem) 4rem;
+  }
+  .welcome { grid-area: 1 / 1; align-self: start; width: 100%; max-width: 30rem; margin: 0 auto; padding: 2rem 0; }
+  .welcome h2 { font-size: clamp(3rem, 6vw, 4.8rem); }
+  .pull { grid-area: 1 / 2; }
+}
+/* The text stays put while the photos scroll, as long as the window is tall enough to show all of it */
+@media (min-width: 900px) and (min-height: 640px) {
+  .welcome { position: sticky; top: var(--head); min-height: calc(100svh - var(--head)); display: flex; flex-direction: column; justify-content: center; padding: 0 0 var(--head); }
+}
 
 /* ---- Inner pages ---- */
 .title { background: var(--light-green); padding: 2.6rem 1rem; }
@@ -144,5 +160,5 @@ input[aria-invalid=true], textarea[aria-invalid=true] { border-color: var(--erro
   .top .names { text-align: center; }
   nav { justify-content: space-between; gap: 0; }
   nav a { padding: 0 .45rem; }
-  .pull { --head: 5.4rem; --room: 12rem; }
+  .landing { --head: 5.4rem; --room: 12rem; }
 }

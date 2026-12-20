@@ -3,6 +3,9 @@ layout: default
 nav: home
 ---
 {%- assign w = site.data.wedding -%}
+<!-- Phones: the photos, then the welcome text below them.
+     Computers: the welcome text stays still on the left, with the photos on the right. -->
+<div class="landing">
 <!-- The photo strip stays still on the screen while the sleeve scrolls up and off it,
      so it looks as if the strip is being pulled out. Styles: "Home" in style.css -->
 <section class="pull" aria-label="Our photos">
@@ -61,3 +64,4 @@ nav: home
   {% if w.rsvp_deadline != "" %}<p>Please reply by {{ w.rsvp_deadline }}.</p>{% endif %}
   <p><a href="the-day.html">See the plan for the day</a></p>
 </section>
+</div>
