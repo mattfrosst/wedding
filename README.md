@@ -26,10 +26,20 @@ Anything left as `""` shows "to be announced" or stays hidden, so you can publis
    git push -u origin main
    ```
 
-3. In the repository, open **Settings > Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
-4. After a minute or two the site is at `https://YOUR-USERNAME.github.io/wedding/`.
+3. In the repository, open **Settings > Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. Open the **Actions** tab, choose **Build and publish**, then **Run workflow** on `main`. (Later pushes to `main` do this by themselves.)
+5. After a minute or two the site is at `https://YOUR-USERNAME.github.io/wedding/`.
 
 To publish a later change, either edit the file on github.com, or run `git add .`, `git commit -m "Update"` and `git push`.
+
+### What gets published
+
+`.github/workflows/publish.yml` runs on every push:
+
+- **`main`:** the site is built and published.
+- **Any other branch:** the site is built to check that it works, but not published. Merge the branch into `main` to publish it.
+
+If a build fails, the live site stays as it was. The **Actions** tab shows what went wrong.
 
 ## 2. Connect the RSVP form
 
