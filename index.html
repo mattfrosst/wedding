@@ -3,27 +3,61 @@ layout: default
 nav: home
 ---
 {%- assign w = site.data.wedding -%}
-<section class="hero">
-  <div class="words">
-    <h1>{{ w.name_one }} <span>&amp;</span> {{ w.name_two }}</h1>
-    <p class="when">
-      {% if w.date != "" %}{{ w.date }}{% else %}Date to be announced{% endif %}<br>
-      {% if w.venue_name != "" %}{{ w.venue_name }}{% else %}Venue to be announced{% endif %}
-    </p>
-    <a class="button light" href="rsvp.html">RSVP</a>
-    {% if w.rsvp_deadline != "" %}<p>Please reply by {{ w.rsvp_deadline }}.</p>{% endif %}
+<!-- The photo strip stays still on the screen while the sleeve scrolls up and off it,
+     so it looks as if the strip is being pulled out. Styles: "Home" in style.css -->
+<section class="pull" aria-label="Our photos">
+  <div class="sleeve-back">
+    <p>{% if w.date != "" %}{{ w.date }}{% else %}Date to follow{% endif %}</p>
   </div>
-  <img class="arch" src="assets/images/{{ w.main_photo.file }}" alt="{{ w.main_photo.alt }}" width="800" height="1000">
+
+  <div class="strip">
+    <div class="card">
+      <div class="film">
+        {%- for photo in w.photos limit: 3 %}
+        <img src="assets/images/{{ photo.file }}" alt="{{ photo.alt }}" width="900" height="750">
+        {%- endfor %}
+      </div>
+    </div>
+    <a class="ribbon" href="#pulled" aria-label="Pull out the photos">
+      <svg viewBox="0 0 34 36" aria-hidden="true">
+        <defs>
+          <linearGradient id="satin-1" x1="0" x2="1" y1="0" y2=".35"><stop offset="0" stop-color="#4d7355"/><stop offset=".35" stop-color="#a9c79b"/><stop offset=".6" stop-color="#6c9069"/><stop offset="1" stop-color="#3f6348"/></linearGradient>
+          <linearGradient id="satin-2" x1="1" x2="0" y1="0" y2=".35"><stop offset="0" stop-color="#3f6348"/><stop offset=".4" stop-color="#93b587"/><stop offset=".7" stop-color="#5d8462"/><stop offset="1" stop-color="#4d7355"/></linearGradient>
+          <path id="arc" d="M5 12.6A12 9.6 0 0 1 29 12.6"/>
+        </defs>
+        <text><textPath href="#arc" startOffset="50%">scroll to pull</textPath></text>
+        <circle cx="17" cy="8.4" r="1.3" fill="#1f3d2b"/>
+        <g transform="translate(0 3)"><g class="tails">
+          <path d="M17.2 10C19.5 16 22.5 22 23.2 31.5L20.4 29.2L17.8 31.8C18.4 24 17 17 15.8 10.5Z" fill="url(#satin-2)"/>
+          <path d="M16.6 10C15.5 17 12 23 9.6 30.6L13 29.4L15.2 32.4C16.4 25 18.6 17 18.6 10.5Z" fill="url(#satin-1)"/>
+          <path d="M16 5.2C15.2 7 15 8.2 15 9.2H19C19 8.2 18.8 7 18 5.2C17.6 4.5 16.4 4.5 16 5.2Z" fill="url(#satin-2)"/>
+          <path d="M14.6 8.6Q17 7.7 19.4 8.6Q19.9 10 19.4 11.3Q17 12.2 14.6 11.3Q14.1 10 14.6 8.6Z" fill="url(#satin-1)"/>
+        </g></g>
+      </svg>
+    </a>
+  </div>
+
+  <div class="sleeve">
+    <svg viewBox="0 0 56 100" aria-hidden="true">
+      <!-- The sleeve, with a window for the photo and a thumb notch at the bottom -->
+      <path fill="#fbf6e8" fill-rule="evenodd" d="M.6 0H55.4Q56 0 56 .6V99.4Q56 100 55.4 100H36.5A8.5 8.5 0 0 0 19.5 100H.6Q0 100 0 99.4V.6Q0 0 .6 0ZM17 37.4V56H39V37.4Z"/>
+      <rect x="14.7175" y="34.6825" width="26.565" height="24.035" fill="none" stroke="#8aa67c" stroke-width=".75" stroke-linecap="round" stroke-dasharray="0 1.265"/>
+      <path d="M18 98.7H1.3V1.3H54.7V98.7H38" fill="none" stroke="#1f3d2b" stroke-opacity=".13" stroke-width=".2"/>
+    </svg>
+    <h1>{{ w.name_one }} <span>&amp; {{ w.name_two }}</span></h1>
+    <p>{{ w.sleeve_text }}</p>
+  </div>
+  <span id="pulled"></span>
 </section>
 
 <section class="welcome">
   <h2>{{ w.welcome_heading }}</h2>
+  <p class="when">
+    {% if w.date != "" %}{{ w.date }}{% else %}Date to be announced{% endif %}<br>
+    {% if w.venue_name != "" %}{{ w.venue_name }}{% else %}Venue to be announced{% endif %}
+  </p>
   <p>{{ w.welcome_text }}</p>
+  <p><a class="button" href="rsvp.html">RSVP</a></p>
+  {% if w.rsvp_deadline != "" %}<p>Please reply by {{ w.rsvp_deadline }}.</p>{% endif %}
   <p><a href="the-day.html">See the plan for the day</a></p>
-</section>
-
-<section class="photos" aria-label="Photos">
-  {%- for photo in w.photos %}
-  <img src="assets/images/{{ photo.file }}" alt="{{ photo.alt }}" width="800" height="1000" loading="lazy">
-  {%- endfor %}
 </section>

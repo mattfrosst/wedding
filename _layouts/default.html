@@ -11,10 +11,11 @@
   <link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Marcellus&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Marcellus&family=Pinyon+Script&display=swap">
+  <!-- The number changes on every publish, so browsers never pair a new page with old styles -->
+  <link rel="stylesheet" href="assets/css/style.css?v={{ site.time | date: "%s" }}">
 </head>
-<body>
+<body{% if page.nav == "home" %} class="home"{% endif %}>
   <a class="skip" href="#main">Skip to the main text</a>
   <header class="top">
     <a class="names" href="index.html">{{ w.name_one }} &amp; {{ w.name_two }}</a>

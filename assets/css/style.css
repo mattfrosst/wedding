@@ -7,6 +7,8 @@
   --mid-green: #4d7355;
   --error: #8c1d18;
   --display: "Marcellus", Georgia, serif;
+  --sage: #8aa67c;
+  --script: "Pinyon Script", "Snell Roundhand", cursive;
   --text: "Atkinson Hyperlegible", Verdana, sans-serif;
   color-scheme: light;
 }
@@ -48,19 +50,47 @@ nav a { display: flex; align-items: center; min-height: 2.6rem; padding: 0 .8rem
 nav a:hover { background: var(--pale-green); }
 nav a[aria-current] { background: var(--light-green); font-weight: 700; text-decoration: none; }
 
-/* ---- Home ---- */
-.hero { background: var(--dark-green); color: var(--cream); display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 4vw; align-items: center; padding: 2.5rem max(7vw, 1rem) 0; }
-.hero :focus-visible, footer :focus-visible { outline-color: var(--light-green); }
-.hero h1 { font-size: clamp(3rem, 7vw, 5rem); line-height: 1; margin: 0 0 1.5rem; }
-.hero h1 span { display: block; color: var(--light-green); font-size: .7em; line-height: 1.25; }
-.hero .when { font-size: 1.3rem; line-height: 1.5; margin-bottom: 1.8rem; }
-.hero .button { min-width: 11rem; margin-bottom: 1rem; }
-.hero .words { padding-bottom: 2rem; }
-.arch { width: min(100%, 27rem); max-height: 34rem; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 50vw 50vw 0 0; justify-self: center; align-self: end; }
-.welcome { max-width: 40rem; margin: auto; padding: 4rem 1rem; text-align: center; }
-.welcome h2 { font-size: 2.1rem; }
-.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 0 max(7vw, 1rem) 4.5rem; }
-.photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .5rem; }
+/* ---- Home: photo strip pulled out of a sleeve ----
+   Everything is sized from --u, one hundredth of the sleeve's height, so it
+   keeps its proportions on every screen. --head is the height of the menu. */
+.pull {
+  --head: 3.6rem;
+  --u: calc(min(max(500px, min(100svh - 10rem, 780px)), 157vw) / 100);
+  position: relative; width: calc(56 * var(--u)); height: calc(197 * var(--u)); margin: 1.2rem auto 0;
+}
+.sleeve, .sleeve-back { position: absolute; top: 0; left: 0; width: 100%; height: calc(100 * var(--u)); text-align: center; }
+.sleeve { z-index: 2; pointer-events: none; }
+.sleeve svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .3rem .5rem rgb(31 61 43 / .3)); }
+.sleeve h1, .sleeve p, .sleeve-back p { position: absolute; left: 0; right: 0; margin: 0; }
+.sleeve h1 { top: calc(6.5 * var(--u)); font: 400 calc(12.6 * var(--u))/1 var(--script); word-spacing: -.12em; }
+.sleeve h1 span { display: block; }
+.sleeve p { top: calc(69 * var(--u)); font: calc(4.2 * var(--u))/1.2 var(--display); letter-spacing: .06em; }
+/* The inside of the sleeve, seen through the notch and window once the strip has moved */
+.sleeve-back { background: #efe7d2; border-radius: .2rem; }
+.sleeve-back p {
+  top: calc(36.4 * var(--u)); left: calc(16 * var(--u)); right: calc(16 * var(--u)); height: calc(20.6 * var(--u)); padding: 0 calc(2 * var(--u));
+  display: grid; place-content: center; background: #fffdf7; font: calc(4.3 * var(--u))/1.25 var(--display);
+}
+
+.strip { position: sticky; top: calc(var(--head) + 1.2rem + 33 * var(--u)); z-index: 1; width: calc(34 * var(--u)); margin: 0 auto; transform: translateY(0); }
+.pull::before { content: ""; display: block; height: calc(33 * var(--u)); }
+.card { background: var(--sage); padding: calc(3 * var(--u)) calc(4.4 * var(--u)) calc(12 * var(--u)); box-shadow: 0 .25rem .7rem rgb(31 61 43 / .28); }
+.film { background: #14130f; padding: calc(.7 * var(--u)); display: grid; gap: calc(.7 * var(--u)); }
+.film img { width: 100%; height: calc(20 * var(--u)); object-fit: cover; }
+.ribbon { display: block; margin-top: calc(-11.4 * var(--u)); border-radius: .5rem; }
+.ribbon svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 .2rem .2rem rgb(31 61 43 / .25)); }
+.ribbon text { font: 2.7px var(--display); letter-spacing: .1px; text-anchor: middle; fill: var(--dark-green); }
+.tails { transform-origin: 17px 9px; animation: sway 3.5s ease-in-out 3; }
+@keyframes sway { 25% { transform: rotate(4deg); } 75% { transform: rotate(-4deg); } }
+#pulled { position: absolute; top: calc(62 * var(--u)); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { .tails { animation: none; } }
+
+.home { background: var(--pale-green); }
+.welcome { max-width: 40rem; margin: auto; padding: 3.5rem 1rem 5rem; text-align: center; }
+.welcome h2 { font: 400 clamp(3rem, 9vw, 4.4rem)/1.05 var(--script); margin-bottom: 1.2rem; }
+.welcome .when { font: 1.5rem/1.5 var(--display); margin-bottom: 1.5rem; }
+.welcome .button { min-width: 12rem; margin-top: .6rem; }
 
 /* ---- Inner pages ---- */
 .title { background: var(--light-green); padding: 2.6rem 1rem; }
@@ -113,11 +143,5 @@ input[aria-invalid=true], textarea[aria-invalid=true] { border-color: var(--erro
   .top .names { text-align: center; }
   nav { justify-content: space-between; gap: 0; }
   nav a { padding: 0 .45rem; }
-  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 2.2rem; gap: .5rem; }
-  .hero h1 { margin-bottom: 1rem; }
-  .hero .words { padding-bottom: 1rem; }
-  .arch { width: min(82%, 20rem); }
-  .welcome { padding-block: 3rem; }
-  .photos { grid-template-columns: 1fr 1fr; padding-bottom: 3rem; }
-  .photos img:first-child { grid-column: 1 / -1; aspect-ratio: 5 / 4; }
+  .pull { --head: 5.4rem; }
 }

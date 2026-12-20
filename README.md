@@ -71,10 +71,10 @@ In the Google Sheet, open the **RSVPs** tab and choose **File > Download > Comma
 
 ## Adding photos
 
-1. Put the photo in `assets/images`. Aim for about 1600 pixels on the longest side, so it loads quickly on phones. Upright photos fit best.
-2. In `_data/wedding.yml`, change the `file` name and write a short `alt` description.
+The home page shows a photo-booth strip of three photos.
 
-You can add or remove entries under `photos`. They sit in rows of three.
+1. Put the photos in `assets/images`. About 1000 pixels wide is plenty. They are cropped to nearly square (6 wide by 5 high), so keep faces near the middle.
+2. In `_data/wedding.yml`, under `photos`, change each `file` name and write a short `alt` description. The first photo is the one in the window of the sleeve.
 
 ## Adding an RSVP question
 

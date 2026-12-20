@@ -25,16 +25,15 @@ rsvp_form_url: ""     # the web app link from Google (README, step 2)
 contact_email: ""
 contact_phone: ""
 
-# --- Photos: put the file in assets/images and change the name here.
+# --- The photo strip on the home page: three photos, top to bottom.
+#     The first one shows in the window of the sleeve.
+#     Put the files in assets/images and change the names here.
 #     "alt" is a short description, read aloud to blind guests. ---
-main_photo:
-  file: "placeholder-main.svg"
-  alt: "Illustration of green hills and trees under a pale sun"
-
+sleeve_text: "Save the date"
 photos:
   - file: "placeholder-1.svg"
-    alt: "Illustration of a leafy branch"
+    alt: "Drawing of a couple in a photo booth"
   - file: "placeholder-2.svg"
-    alt: "Illustration of two leafy branches"
+    alt: "Drawing of the couple leaning apart"
   - file: "placeholder-3.svg"
-    alt: "Illustration of a leafy branch"
+    alt: "Drawing of the couple with their heads together"
