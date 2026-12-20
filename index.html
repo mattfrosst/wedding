@@ -22,30 +22,41 @@ nav: home
       </div>
     </div>
     <a class="ribbon" href="#pulled" aria-label="Pull out the photos">
-      <svg viewBox="0 0 34 36" aria-hidden="true">
-        <defs>
-          <linearGradient id="satin-1" x1="0" x2="1" y1="0" y2=".35"><stop offset="0" stop-color="#4d7355"/><stop offset=".35" stop-color="#a9c79b"/><stop offset=".6" stop-color="#6c9069"/><stop offset="1" stop-color="#3f6348"/></linearGradient>
-          <linearGradient id="satin-2" x1="1" x2="0" y1="0" y2=".35"><stop offset="0" stop-color="#3f6348"/><stop offset=".4" stop-color="#93b587"/><stop offset=".7" stop-color="#5d8462"/><stop offset="1" stop-color="#4d7355"/></linearGradient>
-          <path id="arc" d="M5 12.6A12 9.6 0 0 1 29 12.6"/>
-        </defs>
+      <svg viewBox="0 0 34 39" aria-hidden="true">
+        <defs><path id="arc" d="M5 12.6A12 9.6 0 0 1 29 12.6"/></defs>
         <text><textPath href="#arc" startOffset="50%">scroll to pull</textPath></text>
-        <circle cx="17" cy="8.4" r="1.3" fill="#1f3d2b"/>
-        <g transform="translate(0 3)"><g class="tails">
-          <path d="M17.2 10C19.5 16 22.5 22 23.2 31.5L20.4 29.2L17.8 31.8C18.4 24 17 17 15.8 10.5Z" fill="url(#satin-2)"/>
-          <path d="M16.6 10C15.5 17 12 23 9.6 30.6L13 29.4L15.2 32.4C16.4 25 18.6 17 18.6 10.5Z" fill="url(#satin-1)"/>
-          <path d="M16 5.2C15.2 7 15 8.2 15 9.2H19C19 8.2 18.8 7 18 5.2C17.6 4.5 16.4 4.5 16 5.2Z" fill="url(#satin-2)"/>
-          <path d="M14.6 8.6Q17 7.7 19.4 8.6Q19.9 10 19.4 11.3Q17 12.2 14.6 11.3Q14.1 10 14.6 8.6Z" fill="url(#satin-1)"/>
-        </g></g>
+        <circle cx="17" cy="8" r="1.9" fill="#1f3d2b"/>
+        <path d="M15.1 8A1.9 1.9 0 0 0 18.9 8" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".22"/>
       </svg>
+      <img class="tails" src="assets/images/ribbon-tails.png" alt="" width="360" height="375">
+      <img class="knot" src="assets/images/ribbon-knot.png" alt="" width="135" height="180">
     </a>
   </div>
 
   <div class="sleeve">
     <svg viewBox="0 0 56 100" aria-hidden="true">
-      <!-- The sleeve, with a window for the photo and a thumb notch at the bottom -->
-      <path fill="#fbf6e8" fill-rule="evenodd" d="M.6 0H55.4Q56 0 56 .6V99.4Q56 100 55.4 100H36.5A8.5 8.5 0 0 0 19.5 100H.6Q0 100 0 99.4V.6Q0 0 .6 0ZM14.5 33.6V55.6H41.5V33.6Z"/>
+      <defs>
+        <!-- The sleeve, with a window for the photo and a thumb notch at the bottom -->
+        <path id="sleeve" fill-rule="evenodd" d="M.6 0H55.4Q56 0 56 .6V99.4Q56 100 55.4 100H36.5A8.5 8.5 0 0 0 19.5 100H.6Q0 100 0 99.4V.6Q0 0 .6 0ZM14.5 33.6V55.6H41.5V33.6Z"/>
+        <pattern id="paper" width="30" height="30" patternUnits="userSpaceOnUse"><image href="assets/images/paper.png" width="30" height="30"/></pattern>
+        <linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#8a7446" stop-opacity=".16"/></linearGradient>
+        <linearGradient id="notch"><stop offset="0" stop-color="#7d6a42" stop-opacity=".45"/><stop offset=".55" stop-color="#7d6a42" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+      </defs>
+      <use href="#sleeve" fill="#fbf6e8"/>
+      <use href="#sleeve" fill="url(#light)"/>
+      <use href="#sleeve" fill="url(#paper)"/>
+      <!-- Cut edges, lit from the top left -->
+      <g fill="none" stroke-width=".28">
+        <path d="M.14 99.6V.6Q.14 .14 .6 .14H55.4M14.5 55.74H41.64V33.6" stroke="#fff" stroke-opacity=".9"/>
+        <path d="M55.86 .6V99.4Q55.86 99.86 55.4 99.86H36.5M19.5 99.86H.6M14.36 55.6V33.46H41.5" stroke="#7d6a42" stroke-opacity=".35"/>
+        <path d="M19.36 100A8.64 8.64 0 0 1 36.64 100" stroke="url(#notch)"/>
+      </g>
+      <!-- The border is pressed into the paper: a dark line with a light one beside it -->
+      <g fill="none" stroke-width=".22">
+        <path d="M18 98.92H1.52V1.52H54.92V98.92H38" stroke="#fff" stroke-opacity=".95"/>
+        <path d="M18 98.7H1.3V1.3H54.7V98.7H38" stroke="#6f5f3b" stroke-opacity=".42"/>
+      </g>
       <rect x="12.1875" y="31.3175" width="31.625" height="26.565" fill="none" stroke="#8aa67c" stroke-width=".75" stroke-linecap="round" stroke-dasharray="0 1.265"/>
-      <path d="M18 98.7H1.3V1.3H54.7V98.7H38" fill="none" stroke="#1f3d2b" stroke-opacity=".13" stroke-width=".2"/>
     </svg>
     <h1>{{ w.name_one }} <span>&amp; {{ w.name_two }}</span></h1>
     <p>{{ w.sleeve_text }}</p>
