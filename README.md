@@ -73,7 +73,7 @@ In the Google Sheet, open the **RSVPs** tab and choose **File > Download > Comma
 
 The home page shows a photo-booth strip of three photos.
 
-1. Put the photos in `assets/images`. About 1000 pixels wide is plenty. They are cropped to nearly square (6 wide by 5 high), so keep faces near the middle.
+1. Put the photos in `assets/images`. About 1000 pixels wide is plenty. They are cropped to a slightly wide shape (4 wide by 3 high), so landscape photos fit best. Keep faces near the middle.
 2. In `_data/wedding.yml`, under `photos`, change each `file` name and write a short `alt` description. The first photo is the one in the window of the sleeve.
 
 ## Adding an RSVP question
