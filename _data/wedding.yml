@@ -24,14 +24,19 @@ contact_email: ""
 contact_phone: ""
 
 # --- The photo strip on the home page: three photos, top to bottom.
-#     The second one shows in the window of the envelope.
+#     The last one shows in the window of the envelope first.
 #     Put the files in assets/images and change the names here.
-#     "alt" is a short description, read aloud to blind guests. ---
+#     "alt" is a short description, read aloud to blind guests.
+#     "focus" is the part of the photo to keep when it is cropped to fit:
+#     "top", "center" or "bottom", or a percentage down the photo, e.g. "70%". ---
 sleeve_text: "Save the date"
 photos:
-  - file: "placeholder-1.svg"
-    alt: "Drawing of a couple in a photo booth"
-  - file: "placeholder-2.svg"
-    alt: "Drawing of the couple leaning apart"
-  - file: "placeholder-3.svg"
-    alt: "Drawing of the couple with their heads together"
+  - file: "photoreel/photoreel_0.jpeg"
+    alt: "Matthew on one knee, proposing to Megen on a rocky hilltop above the sea"
+    focus: "78%"
+  - file: "photoreel/photoreel_1.jpeg"
+    alt: "Two hands held together showing the engagement ring, with the coast far below"
+    focus: "80%"
+  - file: "photoreel/photoreel_2.jpeg"
+    alt: "Matthew and Megen hugging on the hilltop, Megen showing her ring"
+    focus: "56%"

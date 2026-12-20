@@ -6,20 +6,24 @@ nav: home
 <!-- Phones: the photos, then the welcome text below them.
      Computers: the welcome text stays still on the left, with the photos on the right. -->
 <div class="landing">
-<!-- The photo strip stays still on the screen while the sleeve scrolls up and off it,
-     so it looks as if the strip is being pulled out. Styles: "Home" in style.css -->
+<!-- The photo strip is pulled out of a sleeve as you scroll, in three stages.
+     How it works: "Home" in style.css, and the script at the end of this page. -->
 <section class="pull" aria-label="Our photos">
-  <div class="sleeve-back"></div>
+ <div class="stage">
+  <div class="sleeve-back">
+    <p>{% if w.date != "" %}{{ w.date }}{% else %}Date to be announced{% endif %}</p>
+  </div>
 
-  <div class="strip">
+  <div class="reel">
+  <div class="strip" id="photos">
     <div class="card">
       <div class="film">
         {%- for photo in w.photos limit: 3 %}
-        <img src="assets/images/{{ photo.file }}" alt="{{ photo.alt }}" width="900" height="750">
+        <img src="assets/images/{{ photo.file }}" alt="{{ photo.alt }}" width="1200" height="1600"{% if photo.focus %} style="object-position: center {{ photo.focus }}"{% endif %}>
         {%- endfor %}
       </div>
     </div>
-    <a class="ribbon" href="#pulled" aria-label="Pull out the photos">
+    <a class="ribbon" href="#photos" aria-label="Pull out the photos">
       <svg viewBox="0 0 34 39" aria-hidden="true">
         <defs><path id="arc" d="M5 12.6A12 9.6 0 0 1 29 12.6"/></defs>
         <text><textPath href="#arc" startOffset="50%">scroll to pull</textPath></text>
@@ -29,6 +33,7 @@ nav: home
       <img class="tails" src="assets/images/ribbon-tails.png" alt="" width="360" height="375">
       <img class="knot" src="assets/images/ribbon-knot.png" alt="" width="135" height="180">
     </a>
+  </div>
   </div>
 
   <div class="sleeve">
@@ -57,9 +62,9 @@ nav: home
       <rect x="5.8625" y="37.3075" width="44.275" height="36.685" fill="none" stroke="#8aa67c" stroke-width=".75" stroke-linecap="round" stroke-dasharray="0 1.265"/>
     </svg>
     <h1><span>{{ w.name_one }}</span> <span class="amp">&amp;</span> <span>{{ w.name_two }}</span></h1>
-    <p>{{ w.sleeve_text }} <strong>{% if w.date != "" %}{{ w.date }}{% else %}Date to be announced{% endif %}</strong></p>
+    <p>{{ w.sleeve_text }}</p>
   </div>
-  <span id="pulled"></span>
+ </div>
 </section>
 
 <section class="welcome">
@@ -74,30 +79,83 @@ nav: home
 </section>
 </div>
 
-<!-- Swings the ribbon each time the strip is pulled all the way out of the sleeve -->
+<!-- Moves the strip and sleeve as you scroll (the three stages are described in style.css),
+     and swings the ribbon each time the photos arrive. -->
 <script>
-  addEventListener("load", () => {
-    const tails = document.querySelector(".tails");
-    const sleeve = document.querySelector(".sleeve");
-    const card = document.querySelector(".card");
+  (() => {
+    const pull = document.querySelector(".pull");
+    const stage = pull.querySelector(".stage");
+    const sleeves = pull.querySelectorAll(".sleeve, .sleeve-back");
+    const reel = pull.querySelector(".reel");
+    const strip = pull.querySelector(".strip");
+    const tails = pull.querySelector(".tails");
     const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const angles = [0, 2.5, -1.8, 1.1, -.5, 0]; // degrees: a small swing that settles
-    let wasOut = true, swing;
+    let size, arrived = true, swing;
 
-    const check = () => {
-      // Fully out: the sleeve only covers the very top of the strip (see #pulled in style.css)
-      const u = sleeve.offsetHeight / 100;
-      const out = sleeve.getBoundingClientRect().bottom - card.getBoundingClientRect().top < 3 * u;
-      if (out && !wasOut && !lessMotion.matches && swing?.playState !== "running") {
+    pull.classList.add("live");
+
+    // Works out the distances, in pixels, for the current window size
+    const measure = () => {
+      // The stage holds still just below where the menu was, so the sleeve does not move at first
+      pull.style.setProperty("--head", document.querySelector("body > header").offsetHeight + "px");
+      const u = sleeves[0].offsetHeight / 100;
+      const top = sleeves[0].offsetTop;                       // sleeve's top, inside the stage
+      const start = top - 29.9 * u;                           // bottom photo lined up with the window
+      const below = top + 97.5 * u;                           // just tucked under the sleeve's bottom edge
+      const one = below - start;                              // stage 1: strip slides out
+      const two = Math.max(below - top, top + 102 * u);       // stage 2: sleeve up, strip in
+      size = { top, start, below, one, two };
+      pull.style.height = stage.offsetHeight + one + two + "px";
+    };
+
+    const place = () => {
+      const { top, start, below, one, two } = size;
+      const done = Math.max(0, parseFloat(getComputedStyle(stage).top) - pull.getBoundingClientRect().top);
+      const a = Math.min(done, one);                          // progress through stage 1
+      const b = Math.min(Math.max(done - one, 0), two) / two; // stage 2, from 0 to 1
+      const sleeveY = -b * two;
+      const stripY = b ? below - b * (below - top) : start + a;
+      sleeves.forEach((s) => (s.style.transform = `translateY(${sleeveY}px)`));
+      strip.style.transform = `translateY(${stripY}px)`;
+      reel.style.clipPath = `inset(${top + sleeveY}px -100vw -100vh)`;
+
+      const now = b === 1;
+      if (now && !arrived && !lessMotion.matches && swing?.playState !== "running") {
         swing = tails.animate(
-          angles.map((a) => ({ transform: `rotate(${a}deg)`, easing: "ease-in-out" })),
+          angles.map((x) => ({ transform: `rotate(${x}deg)`, easing: "ease-in-out" })),
           { duration: 2800 }
         );
       }
-      wasOut = out;
+      arrived = now;
     };
-    addEventListener("scroll", check, { passive: true });
-    addEventListener("resize", check);
-    check();
-  });
+
+    // The ribbon takes you to the end of stage 1, gently: about three times slower than a normal
+    // smooth scroll. Scrolling or touching the screen meanwhile stops it.
+    let pulling = 0;
+    const stop = () => cancelAnimationFrame(pulling);
+    ["wheel", "touchstart", "keydown"].forEach((type) => addEventListener(type, stop, { passive: true }));
+    pull.querySelector(".ribbon").addEventListener("click", (event) => {
+      event.preventDefault();
+      const from = scrollY;
+      const to = from + pull.getBoundingClientRect().top - parseFloat(getComputedStyle(stage).top) + size.one;
+      if (lessMotion.matches) return scrollTo({ top: to, behavior: "instant" });
+      const time = 2400, begin = performance.now();
+      const ease = (t) => (t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+      stop();
+      const step = (now) => {
+        const t = Math.min((now - begin) / time, 1);
+        scrollTo({ top: from + (to - from) * ease(t), behavior: "instant" });
+        if (t < 1) pulling = requestAnimationFrame(step);
+      };
+      pulling = requestAnimationFrame(step);
+    });
+
+    const update = () => { measure(); place(); };
+    addEventListener("scroll", place, { passive: true });
+    addEventListener("resize", update);
+    addEventListener("load", update);
+    document.fonts?.ready.then(update);
+    update();
+  })();
 </script>
