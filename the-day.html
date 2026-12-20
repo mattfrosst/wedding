@@ -1,0 +1,37 @@
+---
+layout: default
+title: The day
+nav: day
+---
+{%- assign w = site.data.wedding -%}
+<header class="title"><h1>The day</h1></header>
+
+<div class="page">
+  <section>
+    <h2>When</h2>
+    <p class="big">{% if w.date != "" %}{{ w.date }}{% else %}Date to be announced{% endif %}</p>
+    <ol class="schedule">
+      {%- for item in site.data.the_day.schedule %}
+      <li>
+        <strong>{{ item.what }}</strong>
+        <span>{% if item.time != "" %}{{ item.time }}{% else %}Time to be confirmed{% endif %}
+        {%- if item.note != "" %}<br>{{ item.note }}{% endif %}</span>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section>
+    <h2>Where</h2>
+    <p class="big">{% if w.venue_name != "" %}{{ w.venue_name }}{% else %}Venue to be announced{% endif %}</p>
+    {% if w.venue_address != "" %}<p>{{ w.venue_address }}</p>{% endif %}
+    {% if w.map_link != "" %}<p><a class="button" href="{{ w.map_link }}">Open the map</a></p>{% endif %}
+  </section>
+
+  {%- for s in site.data.the_day.sections %}{% if s.text != "" %}
+  <section>
+    <h2>{{ s.heading }}</h2>
+    {{ s.text | markdownify }}
+  </section>
+  {%- endif %}{% endfor %}
+</div>

@@ -1,0 +1,15 @@
+---
+layout: default
+title: Questions
+nav: questions
+---
+<header class="title"><h1>Questions</h1></header>
+
+<div class="page">
+  {%- for q in site.data.questions %}{% if q.answer != "" %}
+  <section>
+    <h2>{{ q.question }}</h2>
+    {{ q.answer | markdownify }}
+  </section>
+  {%- endif %}{% endfor %}
+</div>

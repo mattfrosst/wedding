@@ -1,0 +1,94 @@
+---
+layout: default
+title: RSVP
+nav: rsvp
+---
+{%- assign w = site.data.wedding -%}
+<header class="title">
+  <h1>RSVP</h1>
+  <p>Please tell us who can come.{% if w.rsvp_deadline != "" %} Reply by <strong>{{ w.rsvp_deadline }}</strong>.{% endif %}</p>
+</header>
+
+<div class="page">
+  {%- if w.rsvp_form_url == "" %}
+  <p class="notice"><strong>Online replies are not open yet.</strong> You can see the questions below, and we will let you know when you can send your answers.</p>
+  {%- endif %}
+  <noscript><p class="notice"><strong>This form needs JavaScript.</strong> Please try another phone or computer, or ask someone to reply for you.</p></noscript>
+
+  <form id="rsvp" data-url="{{ w.rsvp_form_url }}" novalidate>
+    <div id="people"></div>
+    <button type="button" id="add" class="button plain add">Add another person</button>
+
+    <section class="block">
+      <h2>How can we reach you?</h2>
+      <p>Please give us an email address, a phone number, or both.</p>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" maxlength="200">
+      </div>
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="40">
+      </div>
+    </section>
+
+    <!-- To add a question: copy a "field" below, give it a new id and name,
+         then add that name to FIRST_ROW_ONLY in google-apps-script/Code.gs -->
+    <section class="block">
+      <h2>Anything else?</h2>
+      <p>You can leave these blank.</p>
+      <div class="field">
+        <label for="access_needs">Is there anything we can do to make the day easier for you?</label>
+        <span class="hint" id="access_hint">For example, step-free access or a seat near the front.</span>
+        <textarea id="access_needs" name="access_needs" aria-describedby="access_hint" maxlength="1000"></textarea>
+      </div>
+      <div class="field">
+        <label for="song">What song would get you dancing?</label>
+        <input type="text" id="song" name="song" maxlength="200">
+      </div>
+      <div class="field">
+        <label for="message">A message for us</label>
+        <textarea id="message" name="message" maxlength="1000"></textarea>
+      </div>
+    </section>
+
+    <!-- Hidden from people. Spam robots fill it in, which gives them away. -->
+    <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <button type="submit" class="button send"{% if w.rsvp_form_url == "" %} disabled{% endif %}>{% if w.rsvp_form_url == "" %}Replies open soon{% else %}Send my reply{% endif %}</button>
+    <div id="problem" class="problem" role="alert" hidden></div>
+  </form>
+
+  <section id="thanks" tabindex="-1" hidden>
+    <h2>Thank you, we have your reply</h2>
+    <ul id="summary"></ul>
+    <p>If your plans change, please fill in this page again. We will use your most recent reply.</p>
+    <p><a class="button" href="index.html">Back to the home page</a></p>
+  </section>
+</div>
+
+<!-- The questions asked about each person. To add one: copy a "field", set
+     data-field to a new name, then add it to PER_PERSON in Code.gs -->
+<template id="person">
+  <section class="person">
+    <h2></h2>
+    <div class="field">
+      <label>Full name</label>
+      <input type="text" data-field="name" maxlength="200">
+    </div>
+    <fieldset class="field" data-coming>
+      <legend>Coming to the wedding?</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" data-field="coming" value="Yes"> Yes</label>
+        <label class="choice"><input type="radio" data-field="coming" value="No"> No</label>
+      </div>
+    </fieldset>
+    <div class="field" data-if-coming hidden>
+      <label>Any allergies or food needs?</label>
+      <span class="hint">Leave blank if there are none.</span>
+      <textarea data-field="dietary" maxlength="1000"></textarea>
+    </div>
+    <button type="button" class="button plain" data-remove>Remove this person</button>
+  </section>
+</template>
+<script src="assets/js/rsvp.js"></script>

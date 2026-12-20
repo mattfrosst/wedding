@@ -1,0 +1,40 @@
+# ---------------------------------------------------------------
+#  THE MAIN FILE TO EDIT.
+#  Type between the quote marks. Anything left as "" shows a polite
+#  "to be announced", or is hidden, so the site is always fit to share.
+# ---------------------------------------------------------------
+
+name_one: "Matthew"
+name_two: "Megen"
+
+welcome_heading: "We're getting married"
+welcome_text: "We would love you to be there. We are still working out the details, and will add them here as soon as we have them."
+
+# --- When and where ---
+date: ""              # e.g. "Saturday 12 June 2027"
+venue_name: ""        # e.g. "The Old Barn"
+venue_address: ""     # e.g. "1 Example Lane, Exampleton"
+map_link: ""          # in Google Maps press Share, then Copy link
+
+# --- RSVP ---
+rsvp_deadline: ""     # e.g. "1 April 2027"
+rsvp_form_url: ""     # the web app link from Google (README, step 2)
+
+# --- How guests can reach you (the website is public, so only
+#     add what you are happy for anyone to see) ---
+contact_email: ""
+contact_phone: ""
+
+# --- Photos: put the file in assets/images and change the name here.
+#     "alt" is a short description, read aloud to blind guests. ---
+main_photo:
+  file: "placeholder-main.svg"
+  alt: "Illustration of green hills and trees under a pale sun"
+
+photos:
+  - file: "placeholder-1.svg"
+    alt: "Illustration of a leafy branch"
+  - file: "placeholder-2.svg"
+    alt: "Illustration of two leafy branches"
+  - file: "placeholder-3.svg"
+    alt: "Illustration of a leafy branch"

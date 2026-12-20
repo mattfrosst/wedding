@@ -1,0 +1,43 @@
+{%- assign w = site.data.wedding -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Asks search engines not to list the site. Guests use your link. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f3d2b">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ w.name_one }} and {{ w.name_two }}</title>
+  <link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Marcellus&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the main text</a>
+  <header class="top">
+    <a class="names" href="index.html">{{ w.name_one }} &amp; {{ w.name_two }}</a>
+    <nav aria-label="Pages">
+      <a href="index.html"{% if page.nav == "home" %} aria-current="page"{% endif %}>Home</a>
+      <a href="the-day.html"{% if page.nav == "day" %} aria-current="page"{% endif %}>The day</a>
+      <a href="questions.html"{% if page.nav == "questions" %} aria-current="page"{% endif %}>Questions</a>
+      <a href="rsvp.html"{% if page.nav == "rsvp" %} aria-current="page"{% endif %}>RSVP</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+{{ content }}
+  </main>
+
+  <footer>
+    <p class="names">{{ w.name_one }} &amp; {{ w.name_two }}</p>
+    {%- if w.contact_email != "" or w.contact_phone != "" %}
+    <p>Need help? Get in touch with us.
+      {%- if w.contact_phone != "" %}<br>Phone: <a href="tel:{{ w.contact_phone | remove: ' ' }}">{{ w.contact_phone }}</a>{% endif %}
+      {%- if w.contact_email != "" %}<br>Email: <a href="mailto:{{ w.contact_email }}">{{ w.contact_email }}</a>{% endif %}
+    </p>
+    {%- endif %}
+  </footer>
+</body>
+</html>

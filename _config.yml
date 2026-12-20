@@ -1,0 +1,10 @@
+# Settings for Jekyll (the tool GitHub Pages uses to build the site).
+# You will rarely need this file. Names, dates, venue and photos are in _data/wedding.yml.
+title: Our wedding
+markdown: kramdown
+exclude:
+  - README.md
+  - google-apps-script
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,9 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+.DS_Store
+vendor/
+
+# Guest details must never end up on GitHub
+*.csv
+*.xlsx

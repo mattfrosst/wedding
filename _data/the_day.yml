@@ -1,0 +1,25 @@
+# The order of the day. Add, remove or reorder freely.
+# A blank time shows as "Time to be confirmed".
+schedule:
+  - what: "Ceremony"
+    time: ""          # e.g. "2:00 pm"
+    note: ""          # e.g. "Please arrive by 1:30 pm"
+  - what: "Meal"
+    time: ""
+    note: ""
+  - what: "Evening party"
+    time: ""
+    note: ""
+
+# Extra sections. Each stays hidden until you write its text.
+sections:
+  - heading: "Getting there"
+    text: ""
+  - heading: "Parking"
+    text: ""
+  - heading: "Where to stay"
+    text: ""
+  - heading: "Step-free access"
+    text: ""
+  - heading: "What to wear"
+    text: ""

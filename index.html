@@ -1,0 +1,29 @@
+---
+layout: default
+nav: home
+---
+{%- assign w = site.data.wedding -%}
+<section class="hero">
+  <div class="words">
+    <h1>{{ w.name_one }} <span>&amp;</span> {{ w.name_two }}</h1>
+    <p class="when">
+      {% if w.date != "" %}{{ w.date }}{% else %}Date to be announced{% endif %}<br>
+      {% if w.venue_name != "" %}{{ w.venue_name }}{% else %}Venue to be announced{% endif %}
+    </p>
+    <a class="button light" href="rsvp.html">RSVP</a>
+    {% if w.rsvp_deadline != "" %}<p>Please reply by {{ w.rsvp_deadline }}.</p>{% endif %}
+  </div>
+  <img class="arch" src="assets/images/{{ w.main_photo.file }}" alt="{{ w.main_photo.alt }}" width="800" height="1000">
+</section>
+
+<section class="welcome">
+  <h2>{{ w.welcome_heading }}</h2>
+  <p>{{ w.welcome_text }}</p>
+  <p><a href="the-day.html">See the plan for the day</a></p>
+</section>
+
+<section class="photos" aria-label="Photos">
+  {%- for photo in w.photos %}
+  <img src="assets/images/{{ photo.file }}" alt="{{ photo.alt }}" width="800" height="1000" loading="lazy">
+  {%- endfor %}
+</section>
