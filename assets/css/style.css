@@ -18,7 +18,8 @@ html { font-size: 118.75%; -webkit-text-size-adjust: 100%; }
 @media (min-width: 800px) { html { font-size: 125%; } }
 
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: var(--cream); color: var(--dark-green); font: 1rem/1.6 var(--text); overflow-wrap: break-word; }
+/* A faint woven-linen texture on every page, so the backgrounds do not look flat */
+body { --linen: url("../images/linen.png") 0 0 / 160px; margin: 0; background: var(--linen), var(--cream); color: var(--dark-green); font: 1rem/1.6 var(--text); overflow-wrap: break-word; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, legend.big, .names { font-family: var(--display); font-weight: 400; line-height: 1.15; text-wrap: balance; }
 h2 { font-size: 1.6rem; margin: 0 0 .6rem; }
@@ -106,7 +107,10 @@ nav a[aria-current] { background: var(--light-green); color: var(--dark-green); 
 .tails { transform-origin: 50% 2%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
+/* On the home page the texture is pinned to the screen, so it holds still like the text on the left.
+   (A fixed layer, because phones ignore "background-attachment: fixed".) */
 .home { background: var(--pale-green); }
+.home::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--linen); pointer-events: none; }
 .welcome { max-width: 40rem; margin: auto; padding: 3.5rem 1rem 5rem; text-align: center; text-wrap: balance; }
 .welcome h2 { font: 400 clamp(3rem, 9vw, 4.4rem)/1.05 var(--script); margin-bottom: 1.2rem; }
 .welcome .when { font: 1.5rem/1.5 var(--display); margin-bottom: 1.5rem; }
@@ -129,7 +133,7 @@ nav a[aria-current] { background: var(--light-green); color: var(--dark-green); 
 }
 
 /* ---- Inner pages ---- */
-.title { background: var(--light-green); padding: 2.6rem 1rem; }
+.title { background: var(--linen), var(--light-green); padding: 2.6rem 1rem; }
 .title h1 { font-size: clamp(2.4rem, 6vw, 3.2rem); }
 .title h1, .title p, .page { max-width: 38rem; margin: 0 auto; }
 .title p { padding-top: .8rem; }
