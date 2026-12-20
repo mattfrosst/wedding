@@ -9,9 +9,7 @@ nav: home
 <!-- The photo strip stays still on the screen while the sleeve scrolls up and off it,
      so it looks as if the strip is being pulled out. Styles: "Home" in style.css -->
 <section class="pull" aria-label="Our photos">
-  <div class="sleeve-back">
-    <p>{% if w.date != "" %}{{ w.date }}{% else %}Date to follow{% endif %}</p>
-  </div>
+  <div class="sleeve-back"></div>
 
   <div class="strip">
     <div class="card">
@@ -37,7 +35,7 @@ nav: home
     <svg viewBox="0 0 56 100" aria-hidden="true">
       <defs>
         <!-- The sleeve, with a window for the photo and a thumb notch at the bottom -->
-        <path id="sleeve" fill-rule="evenodd" d="M.6 0H55.4Q56 0 56 .6V99.4Q56 100 55.4 100H36.5A8.5 8.5 0 0 0 19.5 100H.6Q0 100 0 99.4V.6Q0 0 .6 0ZM14.5 33.6V55.6H41.5V33.6Z"/>
+        <path id="sleeve" fill-rule="evenodd" d="M.6 0H55.4Q56 0 56 .6V99.4Q56 100 55.4 100H36.5A8.5 8.5 0 0 0 19.5 100H.6Q0 100 0 99.4V.6Q0 0 .6 0ZM8.15 39.65V71.65H47.85V39.65Z"/>
         <pattern id="paper" width="30" height="30" patternUnits="userSpaceOnUse"><image href="assets/images/paper.png" width="30" height="30"/></pattern>
         <linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#8a7446" stop-opacity=".16"/></linearGradient>
         <linearGradient id="notch"><stop offset="0" stop-color="#7d6a42" stop-opacity=".45"/><stop offset=".55" stop-color="#7d6a42" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
@@ -47,8 +45,8 @@ nav: home
       <use href="#sleeve" fill="url(#paper)"/>
       <!-- Cut edges, lit from the top left -->
       <g fill="none" stroke-width=".28">
-        <path d="M.14 99.6V.6Q.14 .14 .6 .14H55.4M14.5 55.74H41.64V33.6" stroke="#fff" stroke-opacity=".9"/>
-        <path d="M55.86 .6V99.4Q55.86 99.86 55.4 99.86H36.5M19.5 99.86H.6M14.36 55.6V33.46H41.5" stroke="#7d6a42" stroke-opacity=".35"/>
+        <path d="M.14 99.6V.6Q.14 .14 .6 .14H55.4M8.15 71.79H47.99V39.65" stroke="#fff" stroke-opacity=".9"/>
+        <path d="M55.86 .6V99.4Q55.86 99.86 55.4 99.86H36.5M19.5 99.86H.6M8.01 71.65V39.51H47.85" stroke="#7d6a42" stroke-opacity=".35"/>
         <path d="M19.36 100A8.64 8.64 0 0 1 36.64 100" stroke="url(#notch)"/>
       </g>
       <!-- The border is pressed into the paper: a dark line with a light one beside it -->
@@ -56,10 +54,10 @@ nav: home
         <path d="M18 98.92H1.52V1.52H54.92V98.92H38" stroke="#fff" stroke-opacity=".95"/>
         <path d="M18 98.7H1.3V1.3H54.7V98.7H38" stroke="#6f5f3b" stroke-opacity=".42"/>
       </g>
-      <rect x="12.1875" y="31.3175" width="31.625" height="26.565" fill="none" stroke="#8aa67c" stroke-width=".75" stroke-linecap="round" stroke-dasharray="0 1.265"/>
+      <rect x="5.8625" y="37.3075" width="44.275" height="36.685" fill="none" stroke="#8aa67c" stroke-width=".75" stroke-linecap="round" stroke-dasharray="0 1.265"/>
     </svg>
-    <h1>{{ w.name_one }} <span>&amp; {{ w.name_two }}</span></h1>
-    <p>{{ w.sleeve_text }}</p>
+    <h1><span>{{ w.name_one }}</span> <span class="amp">&amp;</span> <span>{{ w.name_two }}</span></h1>
+    <p>{{ w.sleeve_text }} <strong>{% if w.date != "" %}{{ w.date }}{% else %}Date to be announced{% endif %}</strong></p>
   </div>
   <span id="pulled"></span>
 </section>
@@ -73,6 +71,33 @@ nav: home
   <p>{{ w.welcome_text }}</p>
   <p><a class="button" href="rsvp.html">RSVP</a></p>
   {% if w.rsvp_deadline != "" %}<p>Please reply by {{ w.rsvp_deadline }}.</p>{% endif %}
-  <p><a href="the-day.html">See the plan for the day</a></p>
 </section>
 </div>
+
+<!-- Swings the ribbon each time the strip is pulled all the way out of the sleeve -->
+<script>
+  addEventListener("load", () => {
+    const tails = document.querySelector(".tails");
+    const sleeve = document.querySelector(".sleeve");
+    const card = document.querySelector(".card");
+    const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const angles = [0, 2.5, -1.8, 1.1, -.5, 0]; // degrees: a small swing that settles
+    let wasOut = true, swing;
+
+    const check = () => {
+      // Fully out: the sleeve only covers the very top of the strip (see #pulled in style.css)
+      const u = sleeve.offsetHeight / 100;
+      const out = sleeve.getBoundingClientRect().bottom - card.getBoundingClientRect().top < 3 * u;
+      if (out && !wasOut && !lessMotion.matches && swing?.playState !== "running") {
+        swing = tails.animate(
+          angles.map((a) => ({ transform: `rotate(${a}deg)`, easing: "ease-in-out" })),
+          { duration: 2800 }
+        );
+      }
+      wasOut = out;
+    };
+    addEventListener("scroll", check, { passive: true });
+    addEventListener("resize", check);
+    check();
+  });
+</script>

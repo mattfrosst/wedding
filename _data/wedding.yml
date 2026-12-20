@@ -8,13 +8,11 @@ name_one: "Matthew"
 name_two: "Megen"
 
 welcome_heading: "We're getting married!"
-welcome_text: "We would love you to be there. We are still working out the details, and will add them here as soon as we have them."
+welcome_text: "We would love you to be there. Please let us know if you can come."
 
 # --- When and where ---
 date: ""              # e.g. "Saturday 12 June 2027"
 venue_name: ""        # e.g. "The Old Barn"
-venue_address: ""     # e.g. "1 Example Lane, Exampleton"
-map_link: ""          # in Google Maps press Share, then Copy link
 
 # --- RSVP ---
 rsvp_deadline: ""     # e.g. "1 April 2027"
@@ -26,7 +24,7 @@ contact_email: ""
 contact_phone: ""
 
 # --- The photo strip on the home page: three photos, top to bottom.
-#     The first one shows in the window of the sleeve.
+#     The second one shows in the window of the envelope.
 #     Put the files in assets/images and change the names here.
 #     "alt" is a short description, read aloud to blind guests. ---
 sleeve_text: "Save the date"
